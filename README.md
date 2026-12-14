@@ -1,103 +1,98 @@
-# SmartOps
-
 <div align="center">
 
 # SmartOps
 
-**AI 驱动的智能运维助手**：连接服务器、数据库、中间件和监控系统，通过自然语言实现智能查询、故障诊断与运维操作。
+[官方网站](https://smart-cv.tech/)
 
-<br />
+**AI 驱动的智能运维助手**：一款面向开发、测试和运维人员的 AI 桌面工具。通过 Agent 将自然语言与实际基础设施工具结合，帮助用户完成日常运维、问题排查和性能分析。
+
 
 <img src="https://img.shields.io/badge/Vue-3-42b883?style=for-the-badge&logo=vuedotjs&logoColor=white" alt="Vue 3" />
 <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
 <img src="https://img.shields.io/badge/LangChain-1.x-1C3C3C?style=for-the-badge&logo=chainlink&logoColor=white" alt="LangChain" />
 <img src="https://img.shields.io/badge/Tauri-2-FFC131?style=for-the-badge&logo=tauri&logoColor=black" alt="Tauri 2" />
-<img src="https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+<img src="https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3" />
 
 </div>
 
-## 🚀 功能介绍
+## 目录
 
-SmartOps 是一款面向开发、测试和运维人员的 AI 桌面工具。通过 Agent 将自然语言与实际基础设施工具结合，帮助用户完成日常运维、问题排查和性能分析。
+- [Windows 使用说明](#windows-使用说明)
+  - [安装说明](#安装说明)
+  - [数据存储](#数据存储)
+  - [运行 data 目录](#运行-data-目录)
+- [支持组件](#支持组件)
+  - [后端](#后端)
+  - [运维](#运维)
+  - [测试](#测试)
 
-### 基础设施组件
+---
 
-| 分类 | 组件 | 功能 |
-|---|---|---|
-| 服务器 | SSH / SFTP | 远程连接、命令执行、文件管理 |
-| 数据库 | MySQL | SQL 查询、事务、锁及性能分析 |
-| 缓存 | Redis | 数据查询、内存分析、缓存排查 |
-| 消息队列 | Kafka | Topic、消息、消费组及积压分析 |
-| 容器 | Docker | 容器、镜像及运行状态管理 |
-| 容器编排 | Kubernetes | 集群资源、Pod、日志及资源分析 |
-| 监控 | Prometheus | 指标查询、性能分析 |
-| 监控 | Grafana | 监控面板与指标查看 |
-| 接口 | HTTP API | 接口调试、请求与响应分析 |
-| 测试 | 压力测试 | 接口负载与性能测试 |
-| Java 诊断 | Arthas | JVM 信息查询、运行时诊断 |
+## Windows 使用说明
 
-### AI Agent
+支持 **Windows 10 / 11（64 位）** 桌面系统。
 
-- **自然语言交互**：通过对话描述需求，无需记忆复杂命令。
-- **智能工具调用**：根据任务选择合适的组件和工具。
-- **多步骤执行**：支持复杂任务的分步分析与执行。
-- **故障诊断**：结合日志、监控指标和组件状态进行关联分析。
-- **上下文记忆**：支持多轮对话和连续任务。
-- **技能系统**：通过领域技能指导 Agent 进行查询、分析和操作。
+### 安装说明
 
-### 安全控制
+- 下载安装包后，右键选择「以管理员身份运行」完成安装。
+- 安装目录可自定义，默认安装到系统盘根目录下的 `SmartOps` 文件夹。
 
-- 组件级权限配置。
-- 分级风险控制。
-- 根据操作风险限制执行权限。
-- 高风险操作限制。
-- 工具调用与领域技能双重约束。
+### 数据存储
 
-## 🛠️ 技术栈
+> [!WARNING]
+> SQLite 数据库用于存储应用本地业务数据，包括已保存的配置及历史数据。请勿随意删除该文件，以免造成数据丢失。
 
-| 模块 | 技术 |
-|---|---|
-| 桌面应用 | Tauri 2 |
-| 前端 | Vue 3、TypeScript |
-| 后端 | Python、FastAPI |
-| Agent | LangChain 1.x |
-| 数据存储 | SQLite、MySQL |
-| 工具集成 | MCP |
-| 容器部署 | Docker |
+SmartOps 使用当前 Windows 用户的 `%APPDATA%` 目录存储本地应用数据。
 
-## 📦 项目结构
+**SQLite 数据库位置：**
 
 ```text
-SmartOps/
-├── backend/          # Python 后端
-├── frontend/         # Vue 前端
-├── src-tauri/        # Tauri 桌面应用
-├── docs/             # 项目文档
-└── README.md
+%APPDATA%\SmartOps\data\smartops.db
 ```
 
-## 🚀 快速开始
+### 运行 `data` 目录
 
-### 环境要求
+> [!WARNING]
+> Docker、Kubernetes 相关功能依赖对应的客户端程序，如果客户端版本过高导致兼容性问题，请直接更换目录的客户端文件。
 
-- Python
-- Node.js
-- Rust
-- Tauri 2 开发环境
+安装目录下的 `data` 文件夹用于存储客户端、运行及诊断文件。
 
-### 启动后端
+| 目录 | 用途 |
+|---|---|
+| `data/docker` | Docker 客户端及相关运行数据 |
+| `data/heapdump` | Java Heap Dump 文件及堆分析数据 |
+| `data/k8s` | Kubernetes 客户端及相关配置、运行数据 |
+| `data/arthas` | Arthas 诊断工具及相关文件 |
 
-```bash
-uvicorn app.main:app --host 127.0.0.1 --port 8765
-```
+## 支持组件
+<div align="center">
 
-前端与桌面端请根据项目配置启动。
+### 后端
 
-## 🖥️ 应用平台
+<img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL" />
+<img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+<img src="https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB" />
+<img src="https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white" alt="Redis" />
+<img src="https://img.shields.io/badge/Milvus-00A1EA?style=for-the-badge&logo=milvus&logoColor=white" alt="Milvus" />
+<img src="https://img.shields.io/badge/Amazon_S3-569A31?style=for-the-badge&logo=amazons3&logoColor=white" alt="S3" />
+<img src="https://img.shields.io/badge/Kafka-231F20?style=for-the-badge&logo=apachekafka&logoColor=white" alt="Kafka" />
+<img src="https://img.shields.io/badge/Nacos-00B4E5?style=for-the-badge" alt="Nacos" />
+<img src="https://img.shields.io/badge/XXL--JOB-FF6A00?style=for-the-badge" alt="XXL-JOB" />
 
-SmartOps 采用 Tauri 2 构建桌面应用，面向 Windows 和 macOS 平台。
+### 运维
 
-## 📄 License
+<img src="https://img.shields.io/badge/SSH-333333?style=for-the-badge&logo=gnubash&logoColor=white" alt="SSH" />
+<img src="https://img.shields.io/badge/Local-666666?style=for-the-badge&logo=windows&logoColor=white" alt="Local" />
+<img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
+<img src="https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white" alt="Kubernetes" />
+<img src="https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=prometheus&logoColor=white" alt="Prometheus" />
+<img src="https://img.shields.io/badge/Jenkins-D24939?style=for-the-badge&logo=jenkins&logoColor=white" alt="Jenkins" />
 
-本项目采用 MIT License。
+### 测试
 
+<img src="https://img.shields.io/badge/API_Debug-6366F1?style=for-the-badge&logo=postman&logoColor=white" alt="API 调试" />
+<img src="https://img.shields.io/badge/Load_Testing-8B5CF6?style=for-the-badge&logo=apachejmeter&logoColor=white" alt="压力测试" />
+<img src="https://img.shields.io/badge/Heap_Analysis-EF4444?style=for-the-badge&logo=openjdk&logoColor=white" alt="堆分析" />
+<img src="https://img.shields.io/badge/API_Center-0EA5E9?style=for-the-badge&logo=fastapi&logoColor=white" alt="API 中心" />
+
+</div>
